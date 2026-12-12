@@ -115,6 +115,51 @@ body.is-locked {
 }
 
 /* ==========================================================================
+   作例の説明帯（カンプには無い、ポートフォリオ用の追加要素）
+   ========================================================================== */
+.work-note {
+  background: var(--color-text);
+  color: var(--color-white);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.work-note__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: min(var(--container), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+  padding-block: 10px;
+}
+
+.work-note__label {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--color-main);
+  font-weight: 700;
+}
+
+.work-note__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.work-note__links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.work-note__links a:hover {
+  color: var(--color-main);
+}
+
+/* ==========================================================================
    ヘッダー
    ========================================================================== */
 .header {
