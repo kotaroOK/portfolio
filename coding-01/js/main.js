@@ -11,10 +11,11 @@ const initDrawer = () => {
   if (!toggle || !nav) return;
 
   const setOpen = (open) => {
+    // SPのヘッダーは追従しないので、開くときはページ先頭に戻してからドロワーを出す
+    if (open) window.scrollTo({ top: 0, behavior: 'instant' });
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     nav.classList.toggle('is-open', open);
-    toggle.closest('.header').classList.toggle('is-open', open);
     document.body.classList.toggle('is-locked', open);
   };
 
