@@ -1213,24 +1213,27 @@ h3,
 }
 
 /* ステップ間の矢印 */
+/* 三角形の箱の大きさを見た目どおり（12px）にして、カードの間の中央に置く */
 .flow-step:not(:last-child)::after {
   content: "";
   position: absolute;
-  bottom: -26px;
+  bottom: -22px; /* 間隔32pxの中央：(32 - 12) / 2 = 10px あけて置く */
   left: 50%;
   border: 10px solid transparent;
   border-top: 12px solid var(--color-accent);
+  border-bottom: 0;
   transform: translateX(-50%);
 }
 
 @media (min-width: 900px) {
   .flow-step:not(:last-child)::after {
     top: 50%;
-    right: -22px;
+    right: -18px; /* 間隔24pxの中央：(24 - 12) / 2 = 6px あけて置く */
     bottom: auto;
     left: auto;
     border: 10px solid transparent;
     border-left: 12px solid var(--color-accent);
+    border-right: 0;
     transform: translateY(-50%);
   }
 }
@@ -1473,10 +1476,16 @@ h3,
   padding-inline: 0;
 }
 
+/* リンク部分だけ色を変え、下線が途中で切れて見えないようにする */
 .form__agree a {
-  color: var(--color-navy);
+  color: #2f57c9;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.form__agree a:hover {
+  text-decoration: none;
 }
 
 .form__error {
