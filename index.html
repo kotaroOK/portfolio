@@ -14,18 +14,28 @@
     a:hover { border-color: #e48484; }
     .title { font-weight: 700; }
     .meta { font-size: 14px; color: #555; }
+    .work { border: 1px solid #e3dede; border-radius: 8px; transition: border-color .3s; }
+    .work:hover { border-color: #e48484; }
+    .work .work__main { border: 0; }
+    .desc { font-size: 15px; }
+    .work__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0 24px 20px; font-size: 14px; }
+    .work__links a { display: inline; padding: 0; border: 0; color: #c45f5f; text-decoration: underline; text-underline-offset: 3px; }
+    .lead { margin: -16px 0 32px; color: #555; }
     .soon { padding: 20px 24px; border: 1px dashed #e3dede; border-radius: 8px; color: #999; }
   </style>
 </head>
 <body>
   <main>
     <h1>ポートフォリオ作例集</h1>
+    <p class="lead">Web制作（コーディング・LP制作・WordPress）の作例です。制作にはAIを活用し、表示と動作の確認・修正は自分で行っています。</p>
     <ul>
-      <li>
-        <a href="coding-01/">
+      <li class="work">
+        <a class="work__main" href="coding-01/">
           <span class="title">作例1：Figmaデザインカンプのコーディング</span><br>
-          <span class="meta">HTML / CSS / JavaScript・レスポンシブ・スライダー / タブ / アコーディオン</span>
+          <span class="desc">配布されている練習用デザインカンプを、PC・SPともに忠実に再現しました。Figmaと並べて比較できます。</span><br>
+          <span class="meta">HTML / CSS / JavaScript（ライブラリなし）・レスポンシブ・スライダー / タブ / アコーディオン / フォーム</span>
         </a>
+        <p class="work__links"><a href="coding-01/">サイトを見る</a><a href="https://www.figma.com/file/Y3jRpvLKtLqEvNbt8VSCje/" target="_blank" rel="noopener">デザイン（Figma）</a><a href="https://github.com/kotaroOK/portfolio/tree/main/coding-01" target="_blank" rel="noopener">コード（GitHub）</a></p>
       </li>
       <li class="soon">作例2：架空サービスのLP一式（準備中）</li>
       <li class="soon">作例3：WordPressオリジナルテーマ（準備中）</li>
