@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ポートフォリオの作例のため、検索結果には出さない -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>作例3：WordPressオリジナルテーマ化 | ポートフォリオ作例集</title>
+  <meta name="description" content="作例2のLP（架空のプログラミングスクール）をWordPressのオリジナルテーマにした作例です。講師・受講生の声・料金・FAQ・カリキュラム・お知らせを管理画面から更新できます。">
+  <link rel="icon" href="yorucode/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="work-note" aria-label="この作例について">
+    <div class="work-note__inner">
+      <p class="work-note__text"><span class="work-note__label">WordPress作例</span>作例2のLPを、管理画面から更新できるWordPressのオリジナルテーマにしました。</p>
+      <ul class="work-note__links">
+        <li><a href="https://github.com/kotaroOK/portfolio/tree/main/coding-03" target="_blank" rel="noopener">コード（GitHub）</a></li>
+        <li><a href="../">作例一覧</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <header class="intro">
+    <div class="container">
+      <p class="intro__sub">作例3</p>
+      <h1 class="intro__title">LPをWordPressの<br class="u-sp">オリジナルテーマに</h1>
+      <p class="intro__lead"><a href="../coding-02/">作例2</a>で作った架空のプログラミングスクール「ヨルコード」のLPを、WordPressのテーマにしました。カリキュラム・受講生の声・講師・料金・よくある質問・お知らせを、HTMLを触らずに管理画面から書き換えられます。</p>
+      <ul class="intro__buttons">
+        <li><a class="button button--large" href="https://playground.wordpress.net/?blueprint-url=https://kotarook.github.io/portfolio/coding-03/blueprint.json" target="_blank" rel="noopener">デモを開く（サイト）</a></li>
+        <li><a class="button button--large button--outline" href="https://playground.wordpress.net/?blueprint-url=https://kotarook.github.io/portfolio/coding-03/blueprint.json&amp;url=/wp-admin/" target="_blank" rel="noopener">管理画面から触ってみる</a></li>
+      </ul>
+      <p class="intro__note">デモは<a href="https://wordpress.org/playground/" target="_blank" rel="noopener">WordPress Playground</a>（ブラウザの中でWordPressを動かすWordPress公式の仕組み）で起動します。最初の表示に30秒〜1分ほどかかります。ログインした状態で開くので、自由に編集して表示の変化を確かめられます（タブを閉じると元に戻ります）。</p>
+      <figure class="intro__image">
+        <img src="images/front-hero.jpg" alt="WordPressで表示したヨルコードのトップページ。作例2と同じ見た目です" width="1600" height="1000">
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span lang="en">Editable</span>管理画面から更新できるもの</h2>
+        <p class="section-lead">レイアウトやセクションの順番は固定にして、更新が多い中身だけを書き換えられるようにしました。お客さんが操作してもデザインが崩れない範囲に絞っています。</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th scope="col">更新できる内容</th><th scope="col">管理画面での操作</th><th scope="col">仕組み</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">お知らせ</th><td>「投稿」を追加すると、トップに新着3件、一覧ページ・詳細ページに表示</td><td>通常の投稿・カテゴリー</td></tr>
+              <tr><th scope="row">カリキュラム</th><td>1か月分を1件として追加。件数に合わせてタブが増減</td><td>カスタム投稿＋ACF</td></tr>
+              <tr><th scope="row">受講生の声</th><td>1件ずつ追加・並べ替え。写真はアイキャッチで設定。スライダーのドットも件数に合わせて自動で増減</td><td>カスタム投稿＋ACF</td></tr>
+              <tr><th scope="row">講師</th><td>写真・肩書き・紹介文を入れ替え</td><td>カスタム投稿＋ACF</td></tr>
+              <tr><th scope="row">料金プラン</th><td>金額は数字だけ入力（3桁区切りは自動）。「おすすめ」表示のオン・オフ</td><td>カスタム投稿＋ACF</td></tr>
+              <tr><th scope="row">よくある質問</th><td>質問と回答を追加・並べ替え</td><td>カスタム投稿＋ACF</td></tr>
+              <tr><th scope="row">ファーストビュー・料金の説明文</th><td>「トップページ」の編集画面で書き換え。空欄なら初期の文章を表示</td><td>固定ページ＋ACF</td></tr>
+              <tr><th scope="row">予約フォーム</th><td>受信メール・自動返信の文面を管理画面で変更</td><td>Contact Form 7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <h2 class="section-title"><span lang="en">Example</span>更新の例：料金を書き換える</h2>
+        <p class="section-lead">管理画面で金額と注記を書き換えて保存すると、そのままサイトに反映されます。</p>
+        <div class="steps">
+          <figure class="shot">
+            <img src="images/admin-plan-edit.jpg" alt="料金プランの編集画面。金額を198000に、バッジを「期間限定」に書き換えている" width="1600" height="857" loading="lazy">
+            <figcaption><span class="shot__num">1</span>管理画面の「料金プラン」で、金額・バッジ・注記を書き換えて保存</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/front-price-after.jpg" alt="サイトの料金プラン。198,000円、「期間限定」のバッジ、注記が反映されている" width="1600" height="1116" loading="lazy">
+            <figcaption><span class="shot__num">2</span>サイトに反映。3桁区切りは自動で付きます</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span lang="en">Admin</span>迷わず更新できる管理画面</h2>
+        <p class="section-lead">更新するのはWordPressに慣れていないスクールの担当者、という想定で、管理画面にも手を入れています。</p>
+        <div class="shots">
+          <figure class="shot">
+            <img src="images/admin-guide.jpg" alt="ダッシュボードの「サイトの更新方法」。更新したい内容と、編集する場所の一覧" width="1052" height="930" loading="lazy">
+            <figcaption>ダッシュボードの一番上に「サイトの更新方法」を表示。どこを開けば何が変わるかが、管理画面だけでわかります</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/admin-voice-list.jpg" alt="受講生の声の一覧。写真と表示順の列がある" width="1600" height="600" loading="lazy">
+            <figcaption>一覧に写真と「表示順」の列を追加。サイトと同じ順番で並びます</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/admin-voice-edit.jpg" alt="受講生の声の編集画面。年齢・職業、受講前、受講後、コメントの入力欄と、写真の設定欄" width="1600" height="886" loading="lazy">
+            <figcaption>入力欄はLPの見た目と同じ並びに。写真は「写真を設定」から選ぶだけ</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/admin-front-edit.jpg" alt="トップページの編集画面。ファーストビュー・料金・予約フォームのタブに分かれた入力欄" width="1600" height="1795" loading="lazy">
+            <figcaption>トップページは本文の入力欄を隠し、必要な項目だけをタブで表示</figcaption>
+          </figure>
+        </div>
+        <p class="shots__note">※スクリーンショットは開発環境で撮影したため、WordPress本体のボタンなどが英語で表示されています。デモでは日本語で表示されます。</p>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <h2 class="section-title"><span lang="en">Points</span>実装したこと</h2>
+        <ul class="points">
+          <li><strong>クラシックテーマで一から作成</strong>：header.php / footer.php / front-page.php / home.php / single.php / page.php / 404.php。LPの各セクションは template-parts に分割</li>
+          <li><strong>カスタム投稿タイプ5つ</strong>（カリキュラム・受講生の声・講師・料金プラン・よくある質問）と、ACFの入力欄。入力欄の設定はJSON（acf-json）でテーマに含め、GitHubで管理</li>
+          <li><strong>ACFは無料版だけで実装</strong>。有料版の繰り返しフィールドやオプションページを使わず、1件＝1投稿の形にしたので、プラグイン代がかかりません</li>
+          <li><strong>ACFが止まっても表示が崩れない</strong>：値の取り出しを関数にまとめ、ACFがないときはWordPress標準の関数で読みます。入力が空欄の項目は表示しないか、初期の文章を出します</li>
+          <li><strong>出力するときのエスケープ</strong>（esc_html / esc_url / esc_attr）を徹底。管理画面に入力された文章がHTMLとして動かないようにしています</li>
+          <li><strong>予約フォームはContact Form 7</strong>で、テーマと同じ見た目に。管理者への通知と、申し込んだ人への自動返信メール付き（デモはメールを送らない設定）</li>
+          <li><strong>お知らせ</strong>：トップに新着3件、一覧（カテゴリーで絞り込み・ページ送り）、詳細（前後の記事・パンくずリスト）</li>
+          <li>title・description・OGP・ファビコンの出力（SEOプラグインを入れたら、そちらに任せて出力しない）、noindex</li>
+          <li>JavaScript（タブ・スライダー・アコーディオン・追従ボタン）は作例2のものをそのまま使用。件数が変わっても動くよう、作例2の時点で作ってありました</li>
+          <li>WordPress Playgroundのデモ設定（blueprint.json）：ACF・Contact Form 7のインストールと、デモ用の初期データの登録を自動で行います</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <h2 class="section-title"><span lang="en">Files</span>テーマのファイル構成</h2>
+<pre class="tree"><code>yorucode/
+├── style.css            テーマ情報
+├── functions.php        inc/ のファイルを読み込むだけ
+├── inc/
+│   ├── setup.php        テーマの機能・CSS/JSの読み込み・OGPなど
+│   ├── post-types.php   カスタム投稿タイプの登録
+│   ├── fields.php       入力欄の値の取り出し（ACFがなくても動く）
+│   ├── template-tags.php テンプレート用の関数
+│   ├── admin.php        管理画面の調整（更新方法の表示・一覧の列など）
+│   └── demo-content.php デモ用の初期データ
+├── acf-json/            ACFの入力欄の設定（6グループ）
+├── front-page.php       トップページ（LP）
+├── home.php             お知らせ一覧
+├── single.php           お知らせ詳細
+├── page.php / 404.php / archive.php / index.php
+├── header.php / footer.php
+├── template-parts/
+│   ├── front/           LPの各セクション（11ファイル）
+│   └── news-item.php ほか
+└── assets/              CSS・JavaScript・画像</code></pre>
+        <p class="files__link"><a href="https://github.com/kotaroOK/portfolio/tree/main/coding-03/yorucode" target="_blank" rel="noopener">GitHubでコードを見る</a></p>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <h2 class="section-title"><span lang="en">About</span>制作について</h2>
+        <p>AI（Claude）を使ってテーマのコードを作成し、ローカルのWordPressで表示・管理画面の操作・フォームの送信を確認しています。題材・人物はすべて架空です。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><a href="../">作例一覧へ戻る</a></p>
+  </footer>
+</body>
+</html>

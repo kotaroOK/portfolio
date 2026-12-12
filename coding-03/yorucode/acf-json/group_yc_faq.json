@@ -1,0 +1,45 @@
+{
+    "key": "group_yc_faq",
+    "title": "回答",
+    "fields": [
+        {
+            "key": "field_yc_faq_answer",
+            "label": "回答",
+            "name": "faq_answer",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "改行はそのまま反映されます。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 4,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "faq"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "ヨルコード テーマ用の入力欄",
+    "show_in_rest": 0,
+    "modified": 1765530000
+}

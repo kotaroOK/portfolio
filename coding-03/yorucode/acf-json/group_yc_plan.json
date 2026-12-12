@@ -1,0 +1,187 @@
+{
+    "key": "group_yc_plan",
+    "title": "プランの内容",
+    "fields": [
+        {
+            "key": "field_yc_plan_recommend",
+            "label": "おすすめとして目立たせる",
+            "name": "plan_recommend",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "message": "枠を黄色にして、バッジを付けます",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "はい",
+            "ui_off_text": "いいえ"
+        },
+        {
+            "key": "field_yc_plan_badge",
+            "label": "バッジの文言",
+            "name": "plan_badge",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "おすすめ",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_plan_target",
+            "label": "どんな人向けか",
+            "name": "plan_target",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "3か月で一気に形にしたい人に",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_plan_price",
+            "label": "金額（数字のみ）",
+            "name": "plan_price",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "3桁区切りは自動で付きます。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "円",
+            "min": 0,
+            "max": "",
+            "step": 1
+        },
+        {
+            "key": "field_yc_plan_price_unit",
+            "label": "金額の後ろの補足",
+            "name": "plan_price_unit",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "（税込・一括）",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_plan_price_note",
+            "label": "金額の下の注記",
+            "name": "plan_price_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "分割払いもできます",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_plan_features_yes",
+            "label": "含まれるもの",
+            "name": "plan_features_yes",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "1行に1項目。チェックマーク付きで表示します。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_yc_plan_features_no",
+            "label": "含まれないもの",
+            "name": "plan_features_no",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "1行に1項目。グレーで表示します。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 5,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "plan"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "ヨルコード テーマ用の入力欄",
+    "show_in_rest": 0,
+    "modified": 1765530000
+}
