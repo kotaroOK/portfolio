@@ -275,6 +275,34 @@ const initForm = () => {
 };
 
 /* ---------------------------------------------
+   Contact Form 7のエラー文を、項目に合わせた文言にする（作例2のフォームとそろえる）
+   Contact Form 7は「必須」のエラーが全項目共通の文言なので、表示されたあとに差し替える
+--------------------------------------------- */
+const initCf7Messages = () => {
+  const form = document.querySelector('.form--cf7 form');
+  if (!form) return;
+
+  const messages = {
+    'your-date': '希望日を選択してください。',
+    'your-time': '時間帯を選択してください。',
+    'your-level': 'いずれかを選択してください。',
+    'your-agree': 'プライバシーポリシーへの同意が必要です。',
+  };
+
+  const replace = (tip) => {
+    const wrap = tip.closest('[data-name]');
+    const message = wrap && messages[wrap.dataset.name];
+    if (message && tip.textContent !== message && tip.textContent === '入力してください。') {
+      tip.textContent = message;
+    }
+  };
+
+  new MutationObserver(() => {
+    form.querySelectorAll('.wpcf7-not-valid-tip').forEach(replace);
+  }).observe(form, { childList: true, subtree: true, characterData: true });
+};
+
+/* ---------------------------------------------
    作例のためリンク先がないリンク
 --------------------------------------------- */
 const initDummyLinks = () => {
@@ -290,4 +318,5 @@ initAccordion();
 initFixedCta();
 initFadeIn();
 initForm();
+initCf7Messages();
 initDummyLinks();
