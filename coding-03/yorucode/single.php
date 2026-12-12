@@ -37,13 +37,9 @@ $category = yorucode_news_category( get_the_ID() );
 				<?php the_content(); ?>
 			</div>
 
-			<nav class="post-nav" aria-label="前後のお知らせ">
-				<div class="post-nav__prev"><?php previous_post_link( '%link', '前のお知らせ' ); ?></div>
-				<?php if ( yorucode_news_url() ) : ?>
-					<a class="post-nav__list" href="<?php echo esc_url( yorucode_news_url() ); ?>">一覧へ戻る</a>
-				<?php endif; ?>
-				<div class="post-nav__next"><?php next_post_link( '%link', '次のお知らせ' ); ?></div>
-			</nav>
+			<?php if ( yorucode_news_url() ) : ?>
+				<p class="post-back"><a class="post-back__link" href="<?php echo esc_url( yorucode_news_url() ); ?>">お知らせ一覧へ戻る</a></p>
+			<?php endif; ?>
 		</article>
 
 		<?php get_template_part( 'template-parts/cta' ); ?>
