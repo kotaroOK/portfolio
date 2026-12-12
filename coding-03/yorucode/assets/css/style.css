@@ -1686,34 +1686,57 @@ body:not(.home) .footer {
   color: var(--color-accent-dark);
 }
 
+/* 「お知らせ一覧」はリストの下・右寄せ（読み終わった位置に置く） */
 .news-strip__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   justify-self: end;
+  padding-block: 4px;
   font-size: 14px;
   font-weight: 700;
   color: var(--color-navy);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-.news-strip__more:hover {
-  text-decoration-color: var(--color-accent);
+.news-strip__more::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--duration);
+}
+
+@media (hover: hover) {
+  .news-strip__more:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .news-strip__more:hover::after {
+    transform: translateX(3px) rotate(45deg);
+  }
 }
 
 @media (min-width: 1024px) {
   .news-strip__inner {
-    grid-template-columns: 160px 1fr auto;
-    align-items: start;
-    gap: 32px;
+    grid-template-columns: 160px 1fr;
+    column-gap: 32px;
+    row-gap: 12px;
   }
 
   .news-strip__title {
     flex-direction: column;
+    grid-row: span 2;
     gap: 0;
     padding-top: 12px;
   }
 
   .news-strip__more {
-    padding-top: 14px;
+    grid-column: 2;
   }
 }
 
@@ -1726,17 +1749,25 @@ body:not(.home) .footer {
   border-bottom: 1px solid var(--color-line);
 }
 
+/* リンクの範囲は行いっぱい。文字の左右に余白をとり、ホバーの背景が文字に詰まって見えないようにする */
 .news-item__link {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
-  padding: 16px 4px;
+  padding: 16px;
   transition: background-color var(--duration);
 }
 
-.news-item__link:hover {
-  background: rgba(245, 184, 61, 0.12);
+@media (hover: hover) {
+  .news-item__link:hover {
+    background: rgba(245, 184, 61, 0.12);
+  }
+
+  .news-item__link:hover .news-item__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .news-item__date {
@@ -1768,7 +1799,7 @@ body:not(.home) .footer {
   .news-item__link {
     flex-wrap: nowrap;
     gap: 16px;
-    padding: 18px 8px;
+    padding: 18px 24px;
   }
 
   .news-item__title {
@@ -1776,11 +1807,12 @@ body:not(.home) .footer {
   }
 }
 
+/* トップページでは白いカードの中に並べる。角丸からホバーの背景がはみ出さないよう overflow: hidden */
 .news-strip .news-list {
-  background: var(--color-white);
+  overflow: hidden;
   border-top: 0;
   border-radius: var(--radius);
-  padding-inline: 16px;
+  background: var(--color-white);
 }
 
 .news-strip .news-item:last-child {
@@ -2095,7 +2127,7 @@ body:not(.home) .footer {
 }
 
 .form--cf7 .form__choices label,
-.form--cf7 .form__agree label {
+.form--cf7 .form__field--agree label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2107,9 +2139,21 @@ body:not(.home) .footer {
   transition: border-color var(--duration), background-color var(--duration);
 }
 
-.form--cf7 .form__agree label {
+.form--cf7 .form__field--agree label {
   padding-inline: 0;
   border: 0;
+}
+
+/* 同意欄のリンク（Contact Form 7では class が input に付くため、作例2と同じ指定を外側の要素で行う） */
+.form--cf7 .form__field--agree a {
+  color: #2f57c9;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form--cf7 .form__field--agree a:hover {
+  text-decoration: none;
 }
 
 .form--cf7 .form__choices label:has(input:checked) {

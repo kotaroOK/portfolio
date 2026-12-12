@@ -369,11 +369,17 @@ function yorucode_demo_create_form() {
 	[textarea your-message id:cf7-message class:form__input class:form__textarea x4 placeholder "例：仕事が忙しい時期でも続けられるか知りたい"]
 </div>
 <div class="form__field form__field--agree">
-	[acceptance your-agree class:form__agree]プライバシーポリシーに同意する[/acceptance]
+	[acceptance your-agree class:form__agree]<a href="%PRIVACY_URL%" target="_blank">プライバシーポリシー</a>に同意する[/acceptance]
 </div>
-[submit class:button class:button--large class:form__submit "無料カウンセリングを予約する"]
+<button class="button button--large form__submit" type="submit">無料カウンセリングを予約する</button>
 <p class="form__demo">※作例のため、実際にはメールは送信されません。</p>
 FORM;
+
+	// 同意欄のリンク先（プライバシーポリシーのページ）
+	$form = str_replace( '%PRIVACY_URL%', esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/' ) ), $form );
+
+	// 送信ボタンは、作例2と同じ見た目（矢印付き）にするため button 要素で書いている。
+	// Contact Form 7はフォームの送信を受け取って処理するので、[submit] タグでなくても動く。
 
 	$body = <<<'BODY'
 無料カウンセリングの予約がありました。
