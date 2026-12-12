@@ -1,0 +1,105 @@
+{
+    "key": "group_yc_curriculum",
+    "title": "カリキュラムの内容",
+    "fields": [
+        {
+            "key": "field_yc_curriculum_label",
+            "label": "タブの表示名",
+            "name": "curriculum_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "1か月目",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_curriculum_label_en",
+            "label": "英字の小見出し",
+            "name": "curriculum_label_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "Month 1",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_yc_curriculum_topics",
+            "label": "学ぶこと",
+            "name": "curriculum_topics",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "1行に1項目ずつ書きます。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_yc_curriculum_goal",
+            "label": "完成するもの",
+            "name": "curriculum_goal",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "自己紹介ページ",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "curriculum"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "ヨルコード テーマ用の入力欄",
+    "show_in_rest": 0,
+    "modified": 1765530000
+}

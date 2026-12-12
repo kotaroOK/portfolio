@@ -6,7 +6,7 @@ Web制作（コーディング）のポートフォリオ用の作例をまと�
 | --- | --- | --- |
 | [coding-01](./coding-01/) | 作例1：Figmaデザインカンプ（中級編）のコーディング | HTML / CSS / JavaScript |
 | [coding-02](./coding-02/) | 作例2：架空スクールのLP一式（構成・文章・デザイン・実装） | HTML / CSS / JavaScript |
-| （予定） | 作例3：作例2のWordPressオリジナルテーマ化 | WordPress / PHP |
+| [coding-03](./coding-03/) | 作例3：作例2のWordPressオリジナルテーマ化 | WordPress / PHP / ACF / Contact Form 7 |
 
 ## 作例1：Figmaデザインカンプのコーディング
 
@@ -65,6 +65,43 @@ AI（Claude）を使ってコーディングし、表示・動作の確認と修
 
 ### 制作について
 AI（Claude）を使って構成・文章・デザイン・コーディングの叩き台を作り、内容の確認と修正は自分で行っています。
+
+## 作例3：作例2のWordPressオリジナルテーマ化
+
+作例2のLPを、WordPressのオリジナルテーマ（クラシックテーマ）にしました。テーマは [coding-03/yorucode](./coding-03/yorucode/) です。
+
+- [作例の説明ページ](https://kotarook.github.io/portfolio/coding-03/)（スクリーンショット付き）
+- [デモ（WordPress Playground）](https://playground.wordpress.net/?blueprint-url=https://kotarook.github.io/portfolio/coding-03/blueprint.json)：ブラウザの中でWordPressが起動し、ログインした状態で管理画面も操作できます。設定は [coding-03/blueprint.json](./coding-03/blueprint.json)。
+
+### 管理画面から更新できるもの
+| 内容 | 仕組み |
+| --- | --- |
+| お知らせ | 通常の投稿（トップに新着3件・一覧・詳細） |
+| カリキュラム / 受講生の声 / 講師 / 料金プラン / よくある質問 | カスタム投稿タイプ＋ACFの入力欄（表示順で並べ替え） |
+| ファーストビューの文章・料金の説明文 | トップページ（固定ページ）＋ACF |
+| 予約フォーム | Contact Form 7（管理者への通知・自動返信メール） |
+
+レイアウトとセクションの順番は固定にし、更新が多い中身だけを書き換えられるようにしています。
+
+### 実装したこと
+- カスタム投稿タイプ5つと、ACFの入力欄（設定は `acf-json/` に入れてGitHubで管理）
+- ACFは無料版の機能だけで実装（有料版の繰り返しフィールド・オプションページは使わない）
+- ACFが止まっていても表示が崩れないよう、値の取り出しを関数にまとめた（`inc/fields.php`）
+- 出力時のエスケープ（`esc_html` / `esc_url` / `esc_attr`）
+- 管理画面の調整：ダッシュボードに「サイトの更新方法」、一覧に写真・表示順の列、トップページは入力欄だけの編集画面
+- お知らせの一覧（カテゴリー絞り込み・ページ送り）・詳細（前後の記事・パンくず）・404
+- title・description・OGP・ファビコン（SEOプラグインがあればそちらに任せる）
+- デモ用の初期データ登録（`inc/demo-content.php`）
+
+### 必要なもの
+- WordPress 6.5以上 / PHP 8.0以上
+- プラグイン：Advanced Custom Fields（無料版）、Contact Form 7
+- デモ用の初期データは `wp eval 'yorucode_import_demo_content();'` で登録できます。予約フォームは「demo_mode: on」でメールを送らない設定になっているので、実際に使うときはフォームの「その他の設定」から消してください。
+- ファーストビューの初期の写真は作例2と同じ [Unsplash](https://unsplash.com/photos/hhUx08PuYpc)（撮影：Iewek Gnos、Unsplashライセンス）のものです。管理画面で別の写真に差し替えられます。
+- 作例の説明帯は `add_filter( 'yorucode_show_work_note', '__return_false' );` で消せます。
+
+### 制作について
+AI（Claude）を使ってテーマのコードを作成し、ローカルのWordPressで表示・管理画面の操作・フォームの送信を確認しています。
 
 ## ローカルで確認する
 ```bash
