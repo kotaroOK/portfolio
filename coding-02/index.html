@@ -56,6 +56,13 @@
   <main id="main">
     <!-- ==================== 1. ファーストビュー ==================== -->
     <section class="hero" id="top">
+      <!-- 写真：Iewek Gnos / Unsplash -->
+      <picture class="hero__bg">
+        <source media="(max-width: 767px)" srcset="images/hero-photo-sp.webp" type="image/webp">
+        <source media="(max-width: 767px)" srcset="images/hero-photo-sp.jpg">
+        <source srcset="images/hero-photo.webp" type="image/webp">
+        <img src="images/hero-photo.jpg" alt="" width="1600" height="1200" fetchpriority="high">
+      </picture>
       <div class="hero__inner container">
         <div class="hero__body">
           <p class="hero__sub">社会人のためのオンラインプログラミングスクール</p>
@@ -71,9 +78,7 @@
             <p class="hero__note">オンライン30分・無理な勧誘はしません</p>
           </div>
         </div>
-        <div class="hero__visual">
-          <img src="images/hero.svg" alt="" width="560" height="460">
-        </div>
+
       </div>
     </section>
 
