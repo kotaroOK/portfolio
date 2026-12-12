@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- カンプ配布元の利用条件により検索エンジンにインデックスさせない -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>ポートフォリオ | Web制作・コーディング</title>
+  <meta name="description" content="HTML/CSS/JavaScript・WordPressのコーディングを行うWeb制作者のポートフォリオサイトです。">
+  <meta property="og:title" content="ポートフォリオ | Web制作・コーディング">
+  <meta property="og:description" content="HTML/CSS/JavaScript・WordPressのコーディングを行うWeb制作者のポートフォリオサイトです。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="header" id="top">
+    <div class="header__inner">
+      <a class="header__logo" href="#top"><span class="header__logo-pc">ポートフォリオ</span><span class="header__logo-sp" lang="en">My Portfolio</span></a>
+
+      <button class="header__toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+        <span class="header__toggle-bar"></span>
+        <span class="header__toggle-bar"></span>
+        <span class="header__toggle-bar"></span>
+      </button>
+
+      <nav class="header__nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="header__nav-list">
+          <li><a class="header__nav-link" href="#top">ホーム</a></li>
+          <li><a class="header__nav-link" href="#about">自己紹介</a></li>
+          <li><a class="header__nav-link" href="#works">制作実績</a></li>
+          <li><a class="header__nav-link" href="#skills">スキル</a></li>
+          <li><a class="header__nav-link" href="#faq">よくある質問</a></li>
+          <li><a class="header__nav-link header__nav-link--contact" href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- メインビジュアル（スライダー） -->
+    <section class="hero" aria-roledescription="carousel" aria-label="メインビジュアル">
+      <div class="hero__slides">
+        <div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+          <img class="hero__img" src="images/hero1.jpg" alt="" width="1440" height="810">
+        </div>
+        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+          <img class="hero__img" src="images/hero2.jpg" alt="" width="1440" height="810" loading="lazy">
+        </div>
+        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+          <img class="hero__img" src="images/hero3.jpg" alt="" width="1440" height="810" loading="lazy">
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__lead">Welcome to My Portfolio</p>
+        <h1 class="hero__title">自分の名前</h1>
+        <p class="hero__catch">キャッチコピーが入ります。</p>
+      </div>
+
+      <button class="hero__arrow hero__arrow--prev" type="button" aria-label="前のスライド"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M40 10.667 18.667 32 40 53.333" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="hero__arrow hero__arrow--next" type="button" aria-label="次のスライド"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M21.333 10.667 42.667 32 21.333 53.333" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+      <div class="hero__dots">
+        <button class="hero__dot is-active" type="button" aria-label="スライド1を表示" aria-current="true"></button>
+        <button class="hero__dot" type="button" aria-label="スライド2を表示"></button>
+        <button class="hero__dot" type="button" aria-label="スライド3を表示"></button>
+      </div>
+    </section>
+
+    <!-- 制作実績 -->
+    <section class="section works" id="works">
+      <div class="container">
+        <h2 class="section__title js-fade">制作実績</h2>
+
+        <div class="tabs js-fade">
+          <div class="tabs__list" role="tablist" aria-label="制作実績の種類">
+            <button class="tabs__tab is-active" type="button" role="tab" id="tab-static" aria-controls="panel-static" aria-selected="true">静的サイト</button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-dynamic" aria-controls="panel-dynamic" aria-selected="false" tabindex="-1">動的サイト</button>
+          </div>
+
+          <div class="tabs__panel is-active" role="tabpanel" id="panel-static" aria-labelledby="tab-static">
+            <ul class="works__list">
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">キーワード、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">キーワード、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">キーワード、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">キーワード、キーワード、キーワード</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-dynamic" aria-labelledby="tab-dynamic" hidden>
+            <ul class="works__list">
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">WordPress、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">WordPress、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">WordPress、キーワード、キーワード</p>
+                </a>
+              </li>
+              <li class="card">
+                <a class="card__link" href="#">
+                  <img class="card__img" src="images/work.jpg" alt="" width="512" height="288" loading="lazy">
+                  <h3 class="card__title">タイトル</h3>
+                  <p class="card__tags">WordPress、キーワード、キーワード</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- スキル -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <h2 class="section__title js-fade">スキル</h2>
+        <ul class="skills__list">
+          <li class="skill js-fade">
+            <img class="skill__icon" src="images/icons/html.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">HTML5</h3>
+              <p class="skill__text">セマンティックなマークアップで、デザイナーの意図を汲み取った構造を作ります。内部SEO対策やアクセシビリティにも配慮できます。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon" src="images/icons/css.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">CSS3</h3>
+              <p class="skill__text">デザインカンプを忠実に再現します。BEMの命名規則で、保守しやすいスタイルを書きます。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon skill__icon--simple" src="images/icons/javascript.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">JavaScript</h3>
+              <p class="skill__text">スライダー・タブ・アコーディオンなどのUIを、ライブラリに頼らず実装できます。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon" src="images/icons/jquery.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">jQuery</h3>
+              <p class="skill__text">CSSアニメーションと組み合わせて、読み込み負荷の少ない動きのあるUIを実装できます。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon" src="images/icons/wordpress.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">WordPress</h3>
+              <p class="skill__text">既存テーマの編集だけでなく、オリジナルテーマでサイトを構築できます。カスタム投稿やカスタムフィールドで、お客さまが更新しやすいサイトにします。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon skill__icon--simple" src="images/icons/php.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">PHP</h3>
+              <p class="skill__text">WordPressのテーマ開発に必要なPHPを書けます。お問い合わせフォームなどの機能追加にも対応します。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon" src="images/icons/figma.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">Figma</h3>
+              <p class="skill__text">デザインカンプから余白・フォント・色を読み取ってコーディングします。画像の書き出しも行えます。</p>
+            </div>
+          </li>
+          <li class="skill js-fade">
+            <img class="skill__icon skill__icon--simple" src="images/icons/git.svg" alt="" width="160" height="160">
+            <div class="skill__body">
+              <h3 class="skill__name">Git</h3>
+              <p class="skill__text">バージョン管理を使って、複数人でのサイト制作や修正履歴の管理ができます。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 自己紹介 -->
+    <section class="section about" id="about">
+      <div class="container">
+        <h2 class="section__title js-fade">自己紹介</h2>
+        <div class="about__body js-fade">
+          <div class="about__profile">
+            <img class="about__img" src="images/profile.jpg" alt="プロフィール写真" width="256" height="256" loading="lazy">
+            <ul class="about__sns">
+              <li><a href="#" aria-label="Facebook"><img src="images/icons/facebook.png" alt="" width="32" height="32"></a></li>
+              <li><a href="#" aria-label="Instagram"><img src="images/icons/instagram.svg" alt="" width="32" height="32"></a></li>
+            </ul>
+          </div>
+          <div class="about__text">
+            <p>ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。</p>
+            <p>ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。</p>
+            <p>ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。ここにテキストが入ります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問 -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <h2 class="section__title js-fade">よくある質問</h2>
+        <dl class="faq__list js-fade">
+          <div class="faq__item">
+            <dt>
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">連絡する際の対応可能ツールはありますか？</button>
+            </dt>
+            <dd class="faq__answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq__answer-inner">
+                <p>メール・Chatwork・Slackに対応しています。ビデオ通話でのお打ち合わせも可能です。</p>
+              </div>
+            </dd>
+          </div>
+          <div class="faq__item">
+            <dt>
+              <button class="faq__question" type="button" aria-expanded="true" aria-controls="faq-a2" id="faq-q2">対応可能な時間帯はいつですか？</button>
+            </dt>
+            <dd class="faq__answer is-open" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq__answer-inner">
+                <p>回答文が入ります。回答文が入ります。回答文が入ります。回答文が入ります。回答文が入ります。回答文が入ります。</p>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section__title js-fade">お問い合わせ</h2>
+
+        <form class="form js-fade" action="#" method="post" novalidate>
+          <fieldset class="form__field form__field--full">
+            <legend class="form__label"><span class="form__required">必須</span>お問い合わせ種別</legend>
+            <div class="form__radios">
+              <label class="form__radio"><input type="radio" name="type" value="work" checked><span>お仕事のご依頼・ご相談</span></label>
+              <label class="form__radio"><input type="radio" name="type" value="estimate"><span>お見積りのご依頼</span></label>
+              <label class="form__radio"><input type="radio" name="type" value="other"><span>その他</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form__field">
+            <label class="form__label" for="name"><span class="form__required">必須</span>お名前</label>
+            <input class="form__input" type="text" id="name" name="name" autocomplete="name" required>
+            <p class="form__error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="company"><span class="form__required">必須</span>貴社名</label>
+            <input class="form__input" type="text" id="company" name="company" autocomplete="organization" required>
+            <p class="form__error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="email"><span class="form__required">必須</span>メールアドレス</label>
+            <input class="form__input" type="email" id="email" name="email" autocomplete="email" required>
+            <p class="form__error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="source">本サイトを知ったきっかけ</label>
+            <div class="form__select-wrap">
+              <select class="form__input form__select" id="source" name="source">
+                <option value="">---</option>
+                <option value="search">検索エンジン</option>
+                <option value="sns">SNS</option>
+                <option value="crowdsourcing">クラウドソーシング</option>
+                <option value="referral">知人の紹介</option>
+                <option value="other">その他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="subject">お問い合わせ件名</label>
+            <input class="form__input" type="text" id="subject" name="subject">
+          </div>
+
+          <div class="form__field form__field--full">
+            <label class="form__label" for="message">お問い合わせ本文</label>
+            <textarea class="form__input form__textarea" id="message" name="message"></textarea>
+          </div>
+
+          <div class="form__field form__field--full form__field--submit">
+            <button class="form__submit" type="submit">送信</button>
+            <p class="form__result" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      <ul class="footer__nav-list">
+        <li><a href="#top">ホーム</a></li>
+        <li><a href="#about">自己紹介</a></li>
+        <li><a href="#works">制作実績</a></li>
+        <li><a href="#skills">スキル</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <p class="footer__copy"><small>&copy; Created By ○○</small></p>
+    <a class="page-top" href="#top" aria-label="ページの先頭へ戻る"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 15l8-8 8 8" stroke="#e48484" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </footer>
+</body>
+</html>
